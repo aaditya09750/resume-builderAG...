@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aaditya Gunjal - Resume</title>
+  <meta name="author" content="Aaditya Gunjal" />
+  <meta name="description" content="Software Developer Resume - Full-Stack, AI/ML, Forward Deployed Engineer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Real local Telegraf font converted to TrueType for clean PDF embedding & ATS parsing (font-synthesis: none prevents faux double-bolding) */
+    @font-face {
+      font-family: 'Telegraf';
+      src: url('../assets/fonts/Telegraf-UltraBold.ttf') format('truetype');
+      font-weight: 700 800;
+      font-style: normal;
+      font-display: block;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #fdfdfd;
+      --black: #0b0a0a;        /* exact Canva swatch */
+      --gray-raw: #d3d2d2;     /* exact Canva shape swatch (blended via transparency on Canva canvas) */
+      --gray-bar: #eae9e9;     /* exact rendered top/bottom gray bars from Canva PDF/canvas */
+      --gray-band: #f0f0f0;    /* exact rendered band from Canva canvas (change to #d3d2d2 for solid unblended) */
+      --rule: #b8b7b7;         /* crisp hairline divider matching Canva */
+    }
+
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      background: var(--bg);
+      color: var(--black);
+      font-family: 'Poppins', Arial, sans-serif;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* Decorative top & bottom accent bars matching original resume */
+    .bar-top {
+      display: flex;
+      width: 100%;
+      height: 5mm;
+      flex-shrink: 0;
+    }
+    .bar-top .seg-gray {
+      width: 56.1%;
+      background: var(--gray-bar);
+    }
+    .bar-top .seg-black {
+      width: 43.9%;
+      background: var(--black);
+    }
+
+    .bar-bottom {
+      display: flex;
+      width: 100%;
+      height: 4.4mm;
+      margin-top: auto;
+      flex-shrink: 0;
+    }
+    .bar-bottom .seg-black {
+      width: 68.8%;
+      background: var(--black);
+    }
+    .bar-bottom .seg-gray {
+      width: 31.2%;
+      background: var(--gray-bar);
+    }
+
+    .pad-x {
+      padding-left: 14mm;
+      padding-right: 14mm;
+    }
+
+    /* Links */
+    a {
+      color: #0b0a0a;
+      text-decoration: underline;
+      text-decoration-color: #3a3a3a;
+      text-decoration-thickness: 0.6pt;
+      text-underline-offset: 2px;
+    }
+
+    /* Header - matches original Canva PDF (Telegraf Bold 30pt + Poppins Regular ~8.2pt) */
+    header {
+      padding-top: 7.5mm;
+      padding-bottom: 4.2mm;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 9pt;
+    }
+
+    h1 {
+      font-family: 'Telegraf', 'Poppins', sans-serif;
+      font-size: 29.5pt;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      line-height: 1.02;
+      color: #0b0a0a;
+      white-space: nowrap;
+    }
+
+    .name-rule {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      margin-top: 4pt;
+    }
+
+    .name-rule .rule-dot {
+      width: 2.3pt;
+      height: 2.3pt;
+      border-radius: 50%;
+      background: var(--rule);
+      flex-shrink: 0;
+    }
+
+    .name-rule .rule-line {
+      flex: 1;
+      height: 0.65pt;
+      background: var(--rule);
+    }
+
+    .hairline {
+      flex: 1;
+      height: 0.65pt;
+      background: var(--rule);
+    }
+
+    .contact {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 3.4mm;
+      font-size: 7.45pt;
+      font-weight: 400;
+      color: #0b0a0a;
+      white-space: nowrap;
+    }
+
+    /* Standard Section Headings - matches original Telegraf Bold ~12pt */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10pt;
+      margin-bottom: 2.3mm;
+    }
+
+    h2 {
+      font-family: 'Telegraf', 'Poppins', sans-serif;
+      font-size: 11.8pt;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: #0b0a0a;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+
+    /* Summary */
+    .summary {
+      padding-bottom: 4.2mm;
+    }
+
+    .summary p {
+      font-size: 7.85pt;
+      font-weight: 400;
+      line-height: 1.4;
+      color: #0b0a0a;
+    }
+
+    /* Hero Highlighted Band (EXPERIENCE) - zero z-index/stacking context so PDF text stream stays in strict top-to-bottom DOM order */
+    .exp-wrapper {
+      margin-bottom: 4.8mm;
+    }
+
+    .exp-tab-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      height: 9.6mm;
+      background: linear-gradient(to bottom, var(--bg) 0, var(--bg) 4.8mm, var(--gray-band) 4.8mm, var(--gray-band) 100%);
+    }
+
+    .exp-tab {
+      display: flex;
+      align-items: center;
+      background: var(--black);
+      color: var(--bg);
+      padding-left: 14mm;
+      padding-right: 16mm;
+      height: 100%;
+    }
+
+    .exp-tab h2 {
+      color: var(--bg);
+      font-size: 11.8pt;
+      letter-spacing: 0.015em;
+    }
+
+    .exp-tab-right {
+      width: 14mm;
+      background: var(--black);
+    }
+
+    .exp-band {
+      background: var(--gray-band);
+      padding: 3.6mm 14mm 5.2mm 14mm;
+    }
+
+    /* Timeline layout inside Experience (pure CSS gradient - no negative z-index) */
+    .timeline {
+      padding-left: 5.8mm;
+      background: linear-gradient(var(--black), var(--black)) 1mm 2.1mm / 0.75pt calc(100% - 3.9mm) no-repeat;
+    }
+
+    .role {
+      margin-bottom: 3.5mm;
+    }
+
+    .role:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+      margin-bottom: 0.9mm;
+    }
+
+    .role-dot {
+      display: inline-block;
+      width: 2.25mm;
+      height: 2.25mm;
+      border-radius: 50%;
+      background: var(--black);
+      margin-left: -5.8mm;
+      margin-right: 3.55mm;
+      flex-shrink: 0;
+      vertical-align: middle;
+      transform: translateY(-0.35mm);
+    }
+
+    .entry-title {
+      font-size: 7.75pt;
+      font-weight: 700;
+      color: #0b0a0a;
+      line-height: 1.28;
+    }
+
+    .entry-title .sep {
+      font-weight: 400;
+      color: #555555;
+      padding: 0 2.5pt;
+    }
+
+    .entry-title .org {
+      font-weight: 700;
+    }
+
+    .entry-date {
+      font-size: 7.45pt;
+      font-weight: 700;
+      color: #0b0a0a;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    ul.bullets {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul.bullets li {
+      position: relative;
+      padding-left: 3.1mm;
+      font-size: 7.5pt;
+      font-weight: 400;
+      line-height: 1.4;
+      color: #0b0a0a;
+      margin-bottom: 1mm;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.bullets li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    /* Projects */
+    .projects {
+      padding-bottom: 4.5mm;
+    }
+
+    .project {
+      margin-bottom: 2.9mm;
+    }
+
+    .project:last-child {
+      margin-bottom: 0;
+    }
+
+    .project .entry-title a {
+      font-size: 7.3pt;
+      font-weight: 500;
+    }
+
+    /* Skills */
+    .skills {
+      padding-bottom: 4.5mm;
+    }
+
+    .skill-row {
+      font-size: 7.65pt;
+      font-weight: 400;
+      line-height: 1.42;
+      color: #0b0a0a;
+      margin-bottom: 0.45mm;
+    }
+
+    .skill-row strong {
+      font-weight: 700;
+      color: #0b0a0a;
+    }
+
+    /* Education */
+    .education {
+      padding-bottom: 4mm;
+    }
+
+    .edu-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+      font-size: 7.75pt;
+      line-height: 1.36;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      color: #0b0a0a;
+    }
+
+    .edu-school {
+      font-size: 7.5pt;
+      font-weight: 400;
+      color: #0b0a0a;
+      margin-top: 0.4mm;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="bar-top" aria-hidden="true">
+      <div class="seg-gray"></div>
+      <div class="seg-black"></div>
+    </div>
+
+    <header class="pad-x">
+      <div class="name-row">
+        <h1>Aaditya Gunjal</h1>
+        <div class="name-rule" aria-hidden="true"><span class="rule-dot"></span><span class="rule-line"></span></div>
+      </div>
+      <div class="contact">
+        <span>Mumbai, Maharashtra</span>
+        <a href="tel:+918433509521">+91 84335 09521</a>
+        <a href="mailto:aadigunjal0975@gmail.com">aadigunjal0975@gmail.com</a>
+        <a href="https://github.com/aaditya09750">github.com/aaditya09750</a>
+        <a href="https://www.linkedin.com/in/aaditya09750/">linkedin.com/in/aaditya09750</a>
+      </div>
+    </header>
+
+    <section class="summary pad-x">
+      <div class="sec-head">
+        <h2>Summary</h2>
+        <div class="hairline" aria-hidden="true"></div>
+      </div>
+      <p>Software developer (B.E. IT, 2027) with 1+ year of internship experience shipping Next.js, TypeScript, NestJS, Prisma, and Python ML/GenAI apps across SaaS, EdTech, CRM, and e-commerce. Experienced hardening existing codebases and taking features from schema to production.</p>
+    </section>
+
+    <section class="exp-wrapper">
+      <div class="exp-tab-row">
+        <div class="exp-tab"><h2>Experience</h2></div>
+        <div class="exp-tab-right" aria-hidden="true"></div>
+      </div>
+      <div class="exp-band">
+        <div class="timeline">
+          <article class="role">
+            <div class="entry-head">
+              <div class="entry-title"><span class="role-dot" aria-hidden="true"></span>Software Developer Intern<span class="sep">|</span><span class="org">InfoTechBrains CloudTech Pvt. Ltd.</span></div>
+              <div class="entry-date">Jun 2026 - Present</div>
+            </div>
+            <ul class="bullets">
+              <li>Built PMO pipelines, timesheet analytics, 8-type exams, RBAC overrides, and QR attendance with daily device locks on a multi-branch EdTech LMS/CRM (283 MongoDB models, 284 API routes).</li>
+              <li>Closed auth bypasses with JWT verification and route guards on a property-booking platform; migrated JSON fallbacks to Prisma/MongoDB, moved media to Cloudflare R2, and wrote Razorpay test specs.</li>
+              <li>Built a multi-role sales CRM and isolated customer portal solo in Next.js, TypeScript, Prisma, and MongoDB (34 API routes, PWA), with SMTP checks and API tests.</li>
+              <li>Shipped checkout emails and storefront pages (Razorpay, PayU, AWS S3), hardened 14+ marketing pages and lead APIs (Resend, Docker), and deployed Git-hook security checks across 4 repos.</li>
+              <li>Led 2 interns across task planning, code reviews, and client releases.</li>
+            </ul>
+          </article>
+
+          <article class="role">
+            <div class="entry-head">
+              <div class="entry-title"><span class="role-dot" aria-hidden="true"></span>Full Stack Developer Intern<span class="sep">|</span><span class="org">Metaminds Studio</span></div>
+              <div class="entry-date">Oct 2025 - May 2026</div>
+            </div>
+            <ul class="bullets">
+              <li>Built creator, brand, and admin dashboards for a UGC SaaS in Next.js, TypeScript, NestJS, PostgreSQL (Neon DB), and TanStack Query for campaigns, payouts, and analytics.</li>
+              <li>Added Nodemailer booking emails and reusable invoice templates from live order data for a camera-rental e-commerce site.</li>
+              <li>Built responsive Next.js/TypeScript modules and integrated REST APIs for a university web platform.</li>
+              <li>Implemented GSAP animations and Strapi CMS content types for a VFX studio portfolio.</li>
+            </ul>
+          </article>
+
+          <article class="role">
+            <div class="entry-head">
+              <div class="entry-title"><span class="role-dot" aria-hidden="true"></span>Frontend Developer Intern<span class="sep">|</span><span class="org">SCJ Entertainments Pvt. Ltd.</span></div>
+              <div class="entry-date">Sep 2025 - Oct 2025</div>
+            </div>
+            <ul class="bullets">
+              <li>Built responsive React.js and Tailwind CSS UI components, connected backend REST APIs, and fixed mobile layout and load issues for the company website.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects pad-x">
+      <div class="sec-head">
+        <h2>Projects</h2>
+        <div class="hairline" aria-hidden="true"></div>
+      </div>
+
+      <article class="project">
+        <div class="entry-head">
+          <div class="entry-title">Healance AI Orbit<span class="sep">|</span><a href="https://healance-ai-orbit.vercel.app">Live</a><span class="sep">|</span><a href="https://github.com/aaditya09750/HealanceAI-Orbit">GitHub</a></div>
+          <div class="entry-date">Feb 2026 - Apr 2026</div>
+        </div>
+        <ul class="bullets">
+          <li>Built a React, Node.js, and FastAPI platform (MongoDB, httpOnly JWT, service tokens, Render cold-start retries, 3D body view).</li>
+          <li>Trained Random Forest diabetes (79.47%), polynomial logistic regression heart (71.67%), and calibrated 14-class XGBoost symptom models (94.22% Top-3, 0.0161 ECE, 7,700 rows); added Groq Llama 3.3 and openFDA/RxNav checks with rule-based fallback.</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="entry-head">
+          <div class="entry-title">Tixora<span class="sep">|</span><a href="https://tixora-orcin.vercel.app">Live</a><span class="sep">|</span><a href="https://github.com/aaditya09750/Tixora">GitHub</a></div>
+          <div class="entry-date">Jul 2026</div>
+        </div>
+        <ul class="bullets">
+          <li>Built a containerized support CRM (NestJS 11, Prisma, PostgreSQL, React 19, Zod, Docker) with RBAC, server-side filters, activity logs, and ECharts analytics.</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="entry-head">
+          <div class="entry-title">AgroReach NextGen<span class="sep">|</span><a href="https://agroreach-shop.vercel.app">Live</a><span class="sep">|</span><a href="https://github.com/aaditya09750/Agroreach-NextGen">GitHub</a></div>
+          <div class="entry-date">Aug 2025 - Nov 2025</div>
+        </div>
+        <ul class="bullets">
+          <li>Built buyer and farmer portals (React, TypeScript, Express, MongoDB, i18next) with a Flask/Gunicorn API serving Random Forest price (+/-15%) and crop-rotation models using Open-Meteo data.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="skills pad-x">
+      <div class="sec-head">
+        <h2>Skills</h2>
+        <div class="hairline" aria-hidden="true"></div>
+      </div>
+      <div class="skill-row"><strong>Languages:</strong> TypeScript, JavaScript, Python, Java, C, SQL</div>
+      <div class="skill-row"><strong>Frontend:</strong> React.js, Next.js, Tailwind CSS, TanStack Query, Zustand, Framer Motion, GSAP, Three.js</div>
+      <div class="skill-row"><strong>Backend:</strong> Node.js, Express.js, NestJS, FastAPI, Flask, Prisma, Strapi, REST APIs, JWT, NextAuth, Socket.IO, Zod</div>
+      <div class="skill-row"><strong>Data &amp; Cloud:</strong> MongoDB, PostgreSQL, MySQL, AWS S3, Cloudflare R2, Docker, Vercel, Render, Git, Linux</div>
+      <div class="skill-row"><strong>AI/ML &amp; APIs:</strong> scikit-learn, XGBoost, Pandas, NumPy, Groq (Llama 3.3), OpenAI, Razorpay, PayU, Nodemailer, Resend</div>
+    </section>
+
+    <section class="education pad-x">
+      <div class="sec-head">
+        <h2>Education</h2>
+        <div class="hairline" aria-hidden="true"></div>
+      </div>
+      <div class="edu-line">
+        <span class="edu-degree">B.E. in Information Technology</span>
+        <span class="entry-date">Expected May 2027</span>
+      </div>
+      <div class="edu-school">Yadavrao Tasgaonkar Institute of Engineering &amp; Technology, Karjat, Maharashtra</div>
+    </section>
+
+    <div class="bar-bottom" aria-hidden="true">
+      <div class="seg-black"></div>
+      <div class="seg-gray"></div>
+    </div>
+  </div>
+</body>
+</html>
