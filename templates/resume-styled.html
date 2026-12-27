@@ -266,8 +266,7 @@
       margin-left: -5.8mm;
       margin-right: 3.55mm;
       flex-shrink: 0;
-      vertical-align: middle;
-      transform: translateY(-0.35mm);
+      vertical-align: 0.15mm;
     }
 
     .entry-title {
@@ -296,31 +295,21 @@
     }
 
     ul.bullets {
-      list-style: none;
-      padding-left: 0;
+      list-style: disc;
+      padding-left: 3.8mm;
     }
 
     ul.bullets li {
-      position: relative;
-      padding-left: 3.1mm;
       font-size: 7.5pt;
       font-weight: 400;
       line-height: 1.4;
-      color: #0b0a0a;
+      color: var(--black);
       margin-bottom: 1mm;
+      padding-left: 0.3mm;
     }
 
     ul.bullets li:last-child {
       margin-bottom: 0;
-    }
-
-    ul.bullets li::before {
-      content: '•';
-      position: absolute;
-      left: 0;
-      top: 0;
-      font-weight: 700;
-      color: var(--black);
     }
 
     /* Projects */

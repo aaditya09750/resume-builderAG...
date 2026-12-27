@@ -27,12 +27,18 @@ EXPECTED_ORDER = [
     "SUMMARY",
     "EXPERIENCE",
     "InfoTechBrains CloudTech Pvt. Ltd.",
+    "Built PMO pipelines",
     "Metaminds Studio",
+    "Built creator, brand, and admin dashboards",
     "SCJ Entertainments Pvt. Ltd.",
+    "Built responsive React.js and Tailwind CSS UI components",
     "PROJECTS",
     "Healance AI Orbit",
+    "Trained Random Forest diabetes",
     "Tixora",
+    "Built a containerized support CRM",
     "AgroReach NextGen",
+    "Built buyer and farmer portals",
     "SKILLS",
     "EDUCATION",
 ]
@@ -146,9 +152,13 @@ def verify_targets(
             if missing_uris:
                 all_passed = False
 
-            fitz_ok, fitz_missing = check_order(page.get_text("text"), EXPECTED_ORDER)
+            fitz_text = page.get_text("text")
+            fitz_ok, fitz_missing = check_order(fitz_text, EXPECTED_ORDER)
             print(f"  PyMuPDF ATS order check: {'PASS' if fitz_ok else f'FAIL (missing={fitz_missing})'}")
             if not fitz_ok:
+                print("  --- PyMuPDF RAW TEXT DEBUG ---")
+                print(fitz_text)
+                print("  --- END DEBUG ---")
                 all_passed = False
 
             if preview_dir is not None:
