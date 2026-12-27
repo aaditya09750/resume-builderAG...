@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+*.py text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.png binary
