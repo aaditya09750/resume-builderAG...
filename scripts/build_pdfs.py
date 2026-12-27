@@ -80,7 +80,9 @@ def check_order(text: str, markers: list[str]) -> tuple[bool, list[str]]:
 
 def render_targets(targets: list[tuple[str, Path, Path]]) -> None:
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        # Disable Linux FreeType grid-snapping so unhinted fonts (Poppins-Bold)
+        # do not produce phantom intra-word spaces or line-wrap drift in PDFs.
+        browser = pw.chromium.launch(args=["--font-render-hinting=none", "--disable-lcd-text"])
         try:
             page = browser.new_page()
             for tag, html_path, pdf_path in targets:
