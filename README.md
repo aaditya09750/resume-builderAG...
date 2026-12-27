@@ -19,7 +19,7 @@ HTML/CSS → Playwright Chromium PDF pipeline producing **two verified 1-page A4
 | **Styled (`Updated.pdf`)** | [`templates/resume-styled.html`](templates/resume-styled.html) | `Telegraf-UltraBold` + `Poppins` | Direct recruiter emails, startups, referrals, human review |
 | **Plain ATS (`Plain ATS.pdf`)** | [`templates/resume-plain-ats.html`](templates/resume-plain-ats.html) | `Lato` (static Regular/Bold) | Strict ATS portals (Workday, Taleo, iCIMS, Greenhouse) |
 
-Both outputs share the same ~490-word, experience-first content tuned for **Full-Stack, Software Engineer, AI/ML, and Forward Deployed Engineer** roles, with **10 active clickable hyperlinks**.
+Both outputs share the same ~490–500 word, experience-first content tuned for **Full-Stack, Software Engineer, AI/ML, and Forward Deployed Engineer** roles, with **11 active clickable hyperlinks**.
 
 ---
 
@@ -57,7 +57,7 @@ Every run of [`scripts/build_pdfs.py`](scripts/build_pdfs.py) fails loudly (exit
 
 - **Single page & zero overflow** (`scrollHeight <= clientHeight` in Chromium, PDF page count == `1`).
 - **Named static font embedding** (rejects empty `BaseFont` descriptors from variable or CFF `.otf` fonts).
-- **10 / 10 hyperlink URI validation** (phone, email, GitHub, LinkedIn, plus Live + GitHub on all 3 projects).
+- **11 / 11 hyperlink URI validation** (phone, email, GitHub, LinkedIn, portfolio, plus Live + GitHub on all 3 projects).
 - **Dual-parser ATS reading order** (`SUMMARY → EXPERIENCE → PROJECTS → SKILLS → EDUCATION` in both PyMuPDF and `pdfplumber`).
 - **150-DPI visual preview export** to `assets/previews/` for manual inspection.
 

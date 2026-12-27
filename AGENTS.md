@@ -10,7 +10,7 @@ Rules for AI coding agents and automated tools modifying this repository.
 4. **Preserve 1-page A4 fit and 450–500 word budget.** Run `python scripts/build_pdfs.py` after any edit and require `OVERALL: PASS`.
 5. **No client/NDA product names** inside Experience bullets, no commit counts, no CGPA unless explicitly requested, and no AI-cliché phrasing (`spearheaded`, `orchestrated`, `leveraged`, `seamless`, `robust`, `cutting-edge`, `passionate`).
 6. **Keep `output/*.pdf` and `assets/previews/*.png` untracked** (already covered by `.gitignore`).
-7. **Always verify both parsers:** PyMuPDF (`fitz`) and `pdfplumber` must both report `PASS` on section reading order, and all 10 hyperlink URIs must remain valid.
+7. **Always verify both parsers:** PyMuPDF (`fitz`) and `pdfplumber` must both report `PASS` on section reading order, and all 11 hyperlink URIs must remain valid.
 
 ## Quick Verification Commands
 

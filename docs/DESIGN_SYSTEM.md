@@ -31,7 +31,7 @@ Tokens derived directly from the original Canva PDF (`Aaditya Gunjal Resume.pdf`
 | :--- | :--- | :---: | :---: | :--- |
 | Name (`h1`) | `Telegraf` | `700`–`800` (`Telegraf-UltraBold.ttf`) | `29.5pt` | Matches Canva `30pt` cap height; `font-synthesis: none` |
 | Section Headings (`h2`) | `Telegraf` | `700`–`800` | `11.8pt` | Uppercase, `letter-spacing: 0.01em` |
-| Contact Row | `Poppins` | `400` | `7.45pt` | Single line, spaced flex row for clean `pdfplumber` extraction |
+| Contact Row | `Poppins` | `400` | `7.65pt` | 2 crisp lines (`Location/Phone/Email` + `GitHub/LinkedIn/Portfolio`) preventing crowding |
 | Summary Body | `Poppins` | `400` | `7.85pt` | `line-height: 1.4` |
 | Role / Org / Project Title / Date | `Poppins` | `700` | `7.75pt` / `7.45pt` | Consistent bold weight (no mixed SemiBold) |
 | Bullet Copy | `Poppins` | `400` | `7.5pt` | `line-height: 1.4`, `margin-bottom: 1mm` |

@@ -2,6 +2,17 @@
 
 All notable changes to this repository follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.3.0] - 2026-12-28
+
+### Added
+- Portfolio link (`https://aadityag975pf.vercel.app/`) in a balanced 2-line header across both templates (11 verified hyperlinks total).
+- Accurate 3–4 word subtitles on project title lines (`ML & GenAI Health Platform`, `Customer Support Ticket CRM`, `Agri-Commerce & ML Crop Platform`).
+- `CI/CD` and `Playwright` keywords in `Data & Cloud` skills row.
+
+### Changed
+- Reworded `Summary` to lead with 1+ year of production experience while keeping `Expected May 2027` transparently in `Education`.
+- Expanded `scripts/build_pdfs.py` to verify all 11 hyperlinks and project subtitle order.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added

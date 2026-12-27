@@ -11,6 +11,6 @@
 ## Verification Checklist
 - [ ] `python -m py_compile scripts/build_pdfs.py scripts/convert_otf_to_ttf.py` passes
 - [ ] `python scripts/build_pdfs.py` reports `OVERALL: PASS`
-- [ ] Both PDFs remain strictly 1 A4 page with 10/10 valid hyperlinks
+- [ ] Both PDFs remain strictly 1 A4 page with 11/11 valid hyperlinks
 - [ ] Visually inspected updated PNG previews in `assets/previews/`
 - [ ] No generated PDFs or preview PNGs staged in git
