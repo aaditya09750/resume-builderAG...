@@ -106,10 +106,10 @@
       text-underline-offset: 2px;
     }
 
-    /* Header - matches original Canva PDF (Telegraf Bold 30pt + Poppins Regular ~8.2pt) */
+    /* Header - matches original Canva PDF (Telegraf Bold ~30pt + clean 2-line Poppins Regular contact) */
     header {
-      padding-top: 7.5mm;
-      padding-bottom: 4.2mm;
+      padding-top: 7mm;
+      padding-bottom: 3.4mm;
     }
 
     .name-row {
@@ -157,13 +157,26 @@
 
     .contact {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 3.4mm;
-      font-size: 7.45pt;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.9mm;
+      margin-top: 2.8mm;
+      font-size: 7.65pt;
       font-weight: 400;
-      color: #0b0a0a;
+      color: var(--black);
+      line-height: 1.3;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
       white-space: nowrap;
+    }
+
+    .contact-row .csep {
+      color: #666666;
+      padding: 0 5pt;
     }
 
     /* Standard Section Headings - matches original Telegraf Bold ~12pt */
@@ -187,7 +200,7 @@
 
     /* Summary */
     .summary {
-      padding-bottom: 4.2mm;
+      padding-bottom: 3.6mm;
     }
 
     .summary p {
@@ -326,6 +339,11 @@
       margin-bottom: 0;
     }
 
+    .project .entry-title .sub {
+      font-weight: 500;
+      color: #333333;
+    }
+
     .project .entry-title a {
       font-size: 7.3pt;
       font-weight: 500;
@@ -389,11 +407,12 @@
         <div class="name-rule" aria-hidden="true"><span class="rule-dot"></span><span class="rule-line"></span></div>
       </div>
       <div class="contact">
-        <span>Mumbai, Maharashtra</span>
-        <a href="tel:+918433509521">+91 84335 09521</a>
-        <a href="mailto:aadigunjal0975@gmail.com">aadigunjal0975@gmail.com</a>
-        <a href="https://github.com/aaditya09750">github.com/aaditya09750</a>
-        <a href="https://www.linkedin.com/in/aaditya09750/">linkedin.com/in/aaditya09750</a>
+        <div class="contact-row">
+          <span>Mumbai, Maharashtra</span><span class="csep">|</span><a href="tel:+918433509521">+91 84335 09521</a><span class="csep">|</span><a href="mailto:aadigunjal0975@gmail.com">aadigunjal0975@gmail.com</a>
+        </div>
+        <div class="contact-row">
+          <a href="https://github.com/aaditya09750">github.com/aaditya09750</a><span class="csep">|</span><a href="https://www.linkedin.com/in/aaditya09750/">linkedin.com/in/aaditya09750</a><span class="csep">|</span><a href="https://aadityag975pf.vercel.app/">aadityag975pf.vercel.app</a>
+        </div>
       </div>
     </header>
 
@@ -402,7 +421,7 @@
         <h2>Summary</h2>
         <div class="hairline" aria-hidden="true"></div>
       </div>
-      <p>Software developer (B.E. IT, 2027) with 1+ year of internship experience shipping Next.js, TypeScript, NestJS, Prisma, and Python ML/GenAI apps across SaaS, EdTech, CRM, and e-commerce. Experienced hardening existing codebases and taking features from schema to production.</p>
+      <p>Software developer with 1+ year of experience shipping Next.js, TypeScript, NestJS, Prisma, and Python ML/GenAI apps across SaaS, EdTech, CRM, and e-commerce. Experienced hardening existing codebases and taking features from schema to production.</p>
     </section>
 
     <section class="exp-wrapper">
@@ -460,7 +479,7 @@
 
       <article class="project">
         <div class="entry-head">
-          <div class="entry-title">Healance AI Orbit<span class="sep">|</span><a href="https://healance-ai-orbit.vercel.app">Live</a><span class="sep">|</span><a href="https://github.com/aaditya09750/HealanceAI-Orbit">GitHub</a></div>
+          <div class="entry-title">Healance AI Orbit<span class="sep">-</span><span class="sub">ML &amp; GenAI Health Platform</span><span class="sep">|</span><a href="https://healance-ai-orbit.vercel.app">Live</a><span class="sep">|</span><a href="https://github.com/aaditya09750/HealanceAI-Orbit">GitHub</a></div>
           <div class="entry-date">Feb 2026 - Apr 2026</div>
         </div>
         <ul class="bullets">
@@ -471,7 +490,7 @@
 
       <article class="project">
         <div class="entry-head">
-          <div class="entry-title">Tixora<span class="sep">|</span><a href="https://tixora-orcin.vercel.app">Live</a><span class="sep">|</span><a href="https://github.com/aaditya09750/Tixora">GitHub</a></div>
+          <div class="entry-title">Tixora<span class="sep">-</span><span class="sub">Customer Support Ticket CRM</span><span class="sep">|</span><a href="https://tixora-orcin.vercel.app">Live</a><span class="sep">|</span><a href="https://github.com/aaditya09750/Tixora">GitHub</a></div>
           <div class="entry-date">Jul 2026</div>
         </div>
         <ul class="bullets">
@@ -481,7 +500,7 @@
 
       <article class="project">
         <div class="entry-head">
-          <div class="entry-title">AgroReach NextGen<span class="sep">|</span><a href="https://agroreach-shop.vercel.app">Live</a><span class="sep">|</span><a href="https://github.com/aaditya09750/Agroreach-NextGen">GitHub</a></div>
+          <div class="entry-title">AgroReach NextGen<span class="sep">-</span><span class="sub">Agri-Commerce &amp; ML Crop Platform</span><span class="sep">|</span><a href="https://agroreach-shop.vercel.app">Live</a><span class="sep">|</span><a href="https://github.com/aaditya09750/Agroreach-NextGen">GitHub</a></div>
           <div class="entry-date">Aug 2025 - Nov 2025</div>
         </div>
         <ul class="bullets">
@@ -498,7 +517,7 @@
       <div class="skill-row"><strong>Languages:</strong> TypeScript, JavaScript, Python, Java, C, SQL</div>
       <div class="skill-row"><strong>Frontend:</strong> React.js, Next.js, Tailwind CSS, TanStack Query, Zustand, Framer Motion, GSAP, Three.js</div>
       <div class="skill-row"><strong>Backend:</strong> Node.js, Express.js, NestJS, FastAPI, Flask, Prisma, Strapi, REST APIs, JWT, NextAuth, Socket.IO, Zod</div>
-      <div class="skill-row"><strong>Data &amp; Cloud:</strong> MongoDB, PostgreSQL, MySQL, AWS S3, Cloudflare R2, Docker, Vercel, Render, Git, Linux</div>
+      <div class="skill-row"><strong>Data &amp; Cloud:</strong> MongoDB, PostgreSQL, MySQL, AWS S3, Cloudflare R2, Docker, CI/CD, Playwright, Vercel, Render, Git, Linux</div>
       <div class="skill-row"><strong>AI/ML &amp; APIs:</strong> scikit-learn, XGBoost, Pandas, NumPy, Groq (Llama 3.3), OpenAI, Razorpay, PayU, Nodemailer, Resend</div>
     </section>
 

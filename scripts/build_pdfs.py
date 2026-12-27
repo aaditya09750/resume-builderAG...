@@ -34,10 +34,13 @@ EXPECTED_ORDER = [
     "Built responsive React.js and Tailwind CSS UI components",
     "PROJECTS",
     "Healance AI Orbit",
+    "ML & GenAI Health Platform",
     "Trained Random Forest diabetes",
     "Tixora",
+    "Customer Support Ticket CRM",
     "Built a containerized support CRM",
     "AgroReach NextGen",
+    "Agri-Commerce & ML Crop Platform",
     "Built buyer and farmer portals",
     "SKILLS",
     "EDUCATION",
@@ -48,6 +51,7 @@ EXPECTED_URIS = {
     "mailto:aadigunjal0975@gmail.com",
     "https://github.com/aaditya09750",
     "https://www.linkedin.com/in/aaditya09750/",
+    "https://aadityag975pf.vercel.app",
     "https://healance-ai-orbit.vercel.app",
     "https://github.com/aaditya09750/HealanceAI-Orbit",
     "https://tixora-orcin.vercel.app",
@@ -150,7 +154,7 @@ def verify_targets(
 
             uris = {normalize_uri(lnk["uri"]) for lnk in page.get_links() if lnk.get("uri")}
             missing_uris = sorted(EXPECTED_URIS - uris)
-            print(f"  Hyperlinks ({len(uris)}): {'ALL 10 OK' if not missing_uris else f'MISSING {missing_uris}'}")
+            print(f"  Hyperlinks ({len(uris)}): {f'ALL {len(EXPECTED_URIS)} OK' if not missing_uris else f'MISSING {missing_uris}'}")
             if missing_uris:
                 all_passed = False
 
