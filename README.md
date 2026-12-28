@@ -12,12 +12,21 @@ HTML/CSS → Playwright Chromium PDF pipeline producing **two verified 1-page A4
 
 ---
 
+## Resume Preview
+
+| Styled (`Telegraf` + `Poppins`) | Plain ATS (`Lato`) |
+| :---: | :---: |
+| <a href="output/Aaditya%20Gunjal%20Resume%20-%20Updated.pdf"><img src="assets/previews/preview_styled.png" alt="Aaditya Gunjal Resume - Styled Preview" width="100%" /></a> | <a href="output/Aaditya%20Gunjal%20Resume%20-%20Plain%20ATS.pdf"><img src="assets/previews/preview_plain.png" alt="Aaditya Gunjal Resume - Plain ATS Preview" width="100%" /></a> |
+| **[View / Download Styled PDF](output/Aaditya%20Gunjal%20Resume%20-%20Updated.pdf)** | **[View / Download Plain ATS PDF](output/Aaditya%20Gunjal%20Resume%20-%20Plain%20ATS.pdf)** |
+
+---
+
 ## Outputs
 
-| Variant | Template | Typography | Best For |
-| :--- | :--- | :--- | :--- |
-| **Styled (`Updated.pdf`)** | [`templates/resume-styled.html`](templates/resume-styled.html) | `Telegraf-UltraBold` + `Poppins` | Direct recruiter emails, startups, referrals, human review |
-| **Plain ATS (`Plain ATS.pdf`)** | [`templates/resume-plain-ats.html`](templates/resume-plain-ats.html) | `Lato` (static Regular/Bold) | Strict ATS portals (Workday, Taleo, iCIMS, Greenhouse) |
+| Variant | PDF Output | Template | Typography | Best For |
+| :--- | :--- | :--- | :--- | :--- |
+| **Styled (`Updated.pdf`)** | [`output/Aaditya Gunjal Resume - Updated.pdf`](output/Aaditya%20Gunjal%20Resume%20-%20Updated.pdf) | [`templates/resume-styled.html`](templates/resume-styled.html) | `Telegraf-UltraBold` + `Poppins` | Direct recruiter emails, startups, referrals, human review |
+| **Plain ATS (`Plain ATS.pdf`)** | [`output/Aaditya Gunjal Resume - Plain ATS.pdf`](output/Aaditya%20Gunjal%20Resume%20-%20Plain%20ATS.pdf) | [`templates/resume-plain-ats.html`](templates/resume-plain-ats.html) | `Lato` (static Regular/Bold) | Strict ATS portals (Workday, Taleo, iCIMS, Greenhouse) |
 
 Both outputs share the same ~490–500 word, experience-first content tuned for **Full-Stack, Software Engineer, AI/ML, and Forward Deployed Engineer** roles, with **11 active clickable hyperlinks**.
 
@@ -70,9 +79,9 @@ resume-builder/
 ├── .github/                  # Issue/PR templates and CI verification workflow
 ├── assets/
 │   ├── fonts/                # Converted TrueType Telegraf font & licensing notes
-│   └── previews/             # Gitignored 150-DPI verification PNGs
+│   └── previews/             # Tracked 150-DPI README preview PNGs
 ├── docs/                     # Documentation hub, setup, design system, content guide & ADRs
-├── output/                   # Gitignored generated PDF outputs
+├── output/                   # Tracked verified PDF outputs
 ├── scripts/                  # Playwright builder/verifier & OTF-to-TTF converter
 ├── templates/                # Editable styled and plain ATS HTML/CSS templates
 ├── AGENTS.md                 # Guardrails for AI coding agents
@@ -96,6 +105,6 @@ resume-builder/
 
 ## Privacy & Font Licensing
 
-Generated PDFs and preview PNGs are gitignored. If you publish this repository publicly, review contact information inside `templates/` and confirm licensing rights for `assets/fonts/Telegraf-UltraBold.ttf` (see [SECURITY.md](SECURITY.md) and [assets/fonts/README.md](assets/fonts/README.md)).
+Generated PDFs (`output/*.pdf`) and preview PNGs (`assets/previews/*.png`) are tracked intentionally so the latest verified resumes render directly in this README. If you publish this repository publicly, review contact information inside `templates/` and confirm licensing rights for `assets/fonts/Telegraf-UltraBold.ttf` (see [SECURITY.md](SECURITY.md) and [assets/fonts/README.md](assets/fonts/README.md)).
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
